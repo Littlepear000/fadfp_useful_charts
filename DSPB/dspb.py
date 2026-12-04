@@ -3,7 +3,7 @@ import numpy as np
 import pandaspro as cpd
 import pandas as pd
 
-update_date = '20260908'
+update_date = '20260930'
 excelfile = fr'DSPB/DSPB_{update_date}.xlsx'
 
 weo = iData()
@@ -135,6 +135,9 @@ dspb_group[['country', 'ifscode']] = dspb_group['inc_group'].apply(
 )
 
 dspb_final = pd.concat([dspb_clean.drop(columns='ngdp_fy_usd'), dspb_group], sort=False)
-ps.putxl(dspb_final, sheet_name='data', cell='A1', index=False)
+export_sheetname = 'data'
+if export_sheetname not in ps.wb.sheet_names:
+    ps.wb.sheets.add(name=export_sheetname)
+ps.putxl(dspb_final, sheet_name=export_sheetname, cell='A1', index=False)
 
 check = dspb.inlist('year', 2031).inlist('ifscode', dum.em)
